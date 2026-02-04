@@ -1,0 +1,63 @@
+OpenClaw E-Learning Export Skill
+================================
+
+📦 Komplettes Skill-Paket erstellt!
+
+Dateien:
+--------
+✅ skill.json                  - OpenClaw Skill-Definition
+✅ export_elearning.py         - Haupt-Export-Script
+✅ requirements.txt            - Python Dependencies
+✅ install.sh                  - Automatisches Installations-Script
+✅ README.md                   - Vollständige Dokumentation
+✅ QUICK_START.md              - Schnellstart-Anleitung
+✅ OPENCLAW_INTEGRATION.md     - Detaillierte Integration-Docs
+✅ examples/chat_examples.md   - Chat-Verwendungsbeispiele
+
+Installation:
+-------------
+cd ~/Downloads/openclaw_elearning_export_skill
+./install.sh
+
+Chat-Verwendung:
+---------------
+"Exportiere mir von dieser URL alle Mediendateien: [URL]"
+"elearning export [URL]"
+"exportiere articulate kurs von [URL]"
+
+Direkte Verwendung:
+------------------
+python3 export_elearning.py "https://360.articulate.com/review/content/[ID]/review"
+
+Features:
+---------
+✅ Automatische Media-URL Erkennung
+✅ Download aller Videos & Audios
+✅ Video-Stills bei Szenenwechseln
+✅ Strukturierte Ordner-Organisation
+✅ Media-Listen & JSON-Indizes
+✅ Automatische README-Generierung
+✅ OpenClaw Chat-Integration
+
+Output-Struktur:
+---------------
+~/Downloads/elearning_export_[timestamp]/
+├── media/
+│   ├── [filename]/
+│   │   ├── [file].mp4/.mp3
+│   │   ├── metadata.json
+│   │   └── stills/ (nur Videos)
+├── media_urls.txt
+├── media_index.json
+└── README.md
+
+OpenClaw Trigger:
+----------------
+- "exportiere elearning"
+- "exportiere von dieser url"
+- "exportiere mediendateien"
+- "elearning export"
+- "articulate export"
+
+Erstellt: 2026-02-04
+Version: 1.0.0

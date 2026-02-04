@@ -1,0 +1,60 @@
+{
+  "name": "elearning_export",
+  "version": "1.0.0",
+  "description": "Exportiert E-Learning Kurse (Articulate 360) mit allen Media-Dateien, Video-Stills und URL-Listen",
+  "author": "Claude Code",
+  "triggers": [
+    "exportiere elearning",
+    "exportiere von dieser url",
+    "exportiere mediendateien",
+    "elearning export",
+    "articulate export"
+  ],
+  "parameters": {
+    "url": {
+      "type": "string",
+      "description": "Die URL des E-Learning Kurses (z.B. Articulate 360 Review-Link)",
+      "required": true,
+      "example": "https://360.articulate.com/review/content/[ID]/review"
+    },
+    "output_dir": {
+      "type": "string",
+      "description": "Zielordner für Export (Standard: ~/Downloads/elearning_export_[timestamp])",
+      "required": false,
+      "default": "auto"
+    },
+    "download_media": {
+      "type": "boolean",
+      "description": "Sollen Media-Dateien heruntergeladen werden?",
+      "required": false,
+      "default": true
+    },
+    "extract_stills": {
+      "type": "boolean",
+      "description": "Sollen Video-Stills bei Szenenwechseln extrahiert werden?",
+      "required": false,
+      "default": true
+    }
+  },
+  "dependencies": {
+    "python": ">=3.11",
+    "pip_packages": [
+      "requests>=2.31.0",
+      "selenium>=4.16.0"
+    ],
+    "system_packages": [
+      "ffmpeg"
+    ]
+  },
+  "outputs": {
+    "media_urls_list": "media_urls.txt",
+    "media_directory": "media/",
+    "index_file": "media_index.json",
+    "readme": "README.md"
+  },
+  "execution": {
+    "main_script": "export_elearning.py",
+    "timeout": 3600,
+    "requires_approval": false
+  }
+}
